@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <title>AJ monogram</title>
+  <g stroke="#F4F4F4" stroke-width="34" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M38 182 L128 30 L218 182"/>
+  </g>
+  <g stroke="#F4F4F4" stroke-width="34" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M188 182 H220 C239 182 252 169 252 148 V30"/>
+  </g>
+</svg>
