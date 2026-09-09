@@ -36,6 +36,32 @@ Currently built with:
 
 More technologies will be introduced as the portfolio develops.
 
+## Roadmap
+
+### Foundation
+- [x] Custom AJ loader
+- [x] AJ reveal transition
+- [ ] Responsive base layout
+- [ ] Design system
+
+### Homepage
+- [ ] Portfolio hero section
+- [ ] Interactive homepage
+- [ ] Scroll-based animations
+- [ ] Signature animation
+
+### Content
+- [ ] Projects section
+- [ ] About section
+- [ ] Experience / skills section
+- [ ] Contact section
+
+### Finalization
+- [ ] Mobile optimization
+- [ ] Performance optimization
+- [ ] Accessibility audit
+- [ ] Final deployment
+
 ## Design Direction
 
 The visual language is based around:
