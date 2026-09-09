@@ -1,107 +1,339 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220"
-     fill="none" role="img" aria-label="AJ loading">
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 320 220"
+     fill="none"
+     role="img"
+     aria-label="AJ loading">
+
   <title>AJ loading animation</title>
-  <desc>Seamless AJ loading animation. The A is traced from lower-left to peak to lower-right, then the J is traced from its bottom hook upward.</desc>
+
+  <desc>
+    AJ loading animation. The A is traced from lower-left to peak
+    to lower-right, followed by the J traced from its bottom hook
+    upward. The animation loops continuously until the page is ready.
+  </desc>
 
   <defs>
-    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#D6D9DE"/>
-      <stop offset=".5" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#E8EAED"/>
-    </linearGradient>
 
-    <filter id="glow" x="-45%" y="-45%" width="190%" height="190%">
-      <feGaussianBlur stdDeviation="5"/>
+    <!-- =====================================================
+         SUBTLE WHITE GLOW
+    ====================================================== -->
+
+    <filter
+      id="glowStrong"
+      x="-55%"
+      y="-55%"
+      width="210%"
+      height="210%"
+    >
+      <feGaussianBlur stdDeviation="8"/>
     </filter>
 
-    <filter id="glowStrong" x="-55%" y="-55%" width="210%" height="210%">
-      <feGaussianBlur stdDeviation="9"/>
-    </filter>
   </defs>
 
-  <!--
-    IMPORTANT:
-    There is NO hidden/base logo.
-    There are also NO moving dash "heads".
-    A dash head wraps around an SVG path and creates the exact
-    stray spark at the opposite endpoint seen in v2/v3.
-    Instead, the sharp logo and its glow use the SAME reveal progress.
-  -->
 
-  <!-- Soft glow -->
-  <g stroke="#FFFFFF" stroke-width="39" stroke-linecap="butt"
-     stroke-linejoin="miter" opacity="0" filter="url(#glowStrong)">
-    <path class="a glow-a" pathLength="100" d="M38 182 L128 30 L218 182"/>
-  </g>
-  <g stroke="#FFFFFF" stroke-width="39" stroke-linecap="butt"
-     stroke-linejoin="round" opacity="0" filter="url(#glowStrong)">
-    <path class="j glow-j" pathLength="100" d="M188 182 H220 C239 182 252 169 252 148 V30"/>
+  <!-- =====================================================
+       A GLOW
+       
+       Same reveal as the main A.
+       This is deliberately soft and subtle.
+    ====================================================== -->
+
+  <g
+    stroke="#C6FF00"
+    stroke-width="39"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+    opacity="0"
+    filter="url(#glowStrong)"
+  >
+
+    <path
+      class="glow-a"
+      pathLength="100"
+      d="M38 182 L128 30 L218 182"
+    />
+
   </g>
 
-  <!-- Main illuminated mark -->
-  <g stroke="url(#silver)" stroke-width="34" stroke-linecap="butt"
-     stroke-linejoin="miter">
-    <path class="a draw-a" pathLength="100" d="M38 182 L128 30 L218 182"/>
+
+  <!-- =====================================================
+       J GLOW
+    ====================================================== -->
+
+  <g
+    stroke="#C6FF00"
+    stroke-width="39"
+    stroke-linecap="butt"
+    stroke-linejoin="round"
+    opacity="0"
+    filter="url(#glowStrong)"
+  >
+
+    <path
+      class="glow-j"
+      pathLength="100"
+      d="M188 182 H220 C239 182 252 169 252 148 V30"
+    />
+
   </g>
-  <g stroke="url(#silver)" stroke-width="34" stroke-linecap="butt"
-     stroke-linejoin="round">
-    <path class="j draw-j" pathLength="100" d="M188 182 H220 C239 182 252 169 252 148 V30"/>
+
+
+  <!-- =====================================================
+       MAIN SHARP A
+       
+       Pure white.
+       No ghost/base logo.
+       No metallic gradient.
+    ====================================================== -->
+
+  <g
+    stroke="#C6FF00"
+    stroke-width="34"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  >
+
+    <path
+      class="draw-a"
+      pathLength="100"
+      d="M38 182 L128 30 L218 182"
+    />
+
   </g>
+
+
+  <!-- =====================================================
+       MAIN SHARP J
+       
+       Drawn from bottom hook upward.
+    ====================================================== -->
+
+  <g
+    stroke="#C6FF00"
+    stroke-width="34"
+    stroke-linecap="butt"
+    stroke-linejoin="round"
+  >
+
+    <path
+      class="draw-j"
+      pathLength="100"
+      d="M188 182 H220 C239 182 252 169 252 148 V30"
+    />
+
+  </g>
+
 
   <style>
-    /*
-      One reveal value controls each entire stroke.
-      No short dash is used, so there is nothing that can wrap
-      around and create a spark at the opposite endpoint.
-    */
 
-    .draw-a, .draw-j,
-    .glow-a, .glow-j {
+    /* =====================================================
+       INITIAL STATE
+       
+       Completely invisible.
+       
+       Full-path reveal only.
+       There is NO moving dash head, so there is no
+       opposite-end spark/wraparound problem.
+    ====================================================== */
+
+    .draw-a,
+    .draw-j,
+    .glow-a,
+    .glow-j {
+
       stroke-dasharray: 100;
       stroke-dashoffset: 100;
       opacity: 0;
+
     }
 
-    .draw-a, .glow-a {
-      animation: A 2.6s cubic-bezier(.64,0,.22,1) infinite;
+
+    /* =====================================================
+       A
+       
+       One complete animation cycle = 2.6 seconds.
+       It loops forever.
+       
+       index.html will decide when the loader should stop.
+    ====================================================== */
+
+    .draw-a,
+    .glow-a {
+
+      animation:
+        A
+        2.6s
+        cubic-bezier(.64, 0, .22, 1)
+        infinite;
+
     }
 
-    .draw-j, .glow-j {
-      animation: J 2.6s cubic-bezier(.64,0,.22,1) infinite;
+
+    /* =====================================================
+       J
+       
+       Starts after the A has completed its reveal.
+    ====================================================== */
+
+    .draw-j,
+    .glow-j {
+
+      animation:
+        J
+        2.6s
+        cubic-bezier(.64, 0, .22, 1)
+        infinite;
+
     }
 
-    /* A:
-       invisible → trace A → hold → disappear completely.
-       At the exact end it is back at zero opacity.
-    */
+
+    /* =====================================================
+       A ANIMATION
+       
+       Timeline:
+       
+       0–4%    invisible
+       7%       starts
+       42%      complete
+       69%      holds
+       88%      disappears
+       100%     reset
+       
+       Then the next loop begins naturally.
+    ====================================================== */
+
     @keyframes A {
-      0%, 4%   { stroke-dashoffset:100; opacity:0; }
-      7%       { stroke-dashoffset:100; opacity:1; }
-      42%      { stroke-dashoffset:0;   opacity:1; }
-      69%      { stroke-dashoffset:0;   opacity:1; }
-      88%      { stroke-dashoffset:100; opacity:0; }
-      100%     { stroke-dashoffset:100; opacity:0; }
+
+      0%,
+      4% {
+
+        stroke-dashoffset: 100;
+        opacity: 0;
+
+      }
+
+      7% {
+
+        stroke-dashoffset: 100;
+        opacity: 1;
+
+      }
+
+      42% {
+
+        stroke-dashoffset: 0;
+        opacity: 1;
+
+      }
+
+      69% {
+
+        stroke-dashoffset: 0;
+        opacity: 1;
+
+      }
+
+      88% {
+
+        stroke-dashoffset: 100;
+        opacity: 0;
+
+      }
+
+      100% {
+
+        stroke-dashoffset: 100;
+        opacity: 0;
+
+      }
+
     }
 
-    /* J begins only after A has finished.
-       There is no independently animated J "head", so its start
-       and end can never flash early.
-    */
+
+    /* =====================================================
+       J ANIMATION
+       
+       Timeline:
+       
+       0–43%   invisible
+       46%      starts
+       68%      complete
+       72%      holds
+       88%      disappears
+       100%     reset
+       
+       Then the next loop begins naturally.
+    ====================================================== */
+
     @keyframes J {
-      0%, 43%  { stroke-dashoffset:100; opacity:0; }
-      46%      { stroke-dashoffset:100; opacity:1; }
-      68%      { stroke-dashoffset:0;   opacity:1; }
-      72%      { stroke-dashoffset:0;   opacity:1; }
-      88%      { stroke-dashoffset:100; opacity:0; }
-      100%     { stroke-dashoffset:100; opacity:0; }
+
+      0%,
+      43% {
+
+        stroke-dashoffset: 100;
+        opacity: 0;
+
+      }
+
+      46% {
+
+        stroke-dashoffset: 100;
+        opacity: 1;
+
+      }
+
+      68% {
+
+        stroke-dashoffset: 0;
+        opacity: 1;
+
+      }
+
+      72% {
+
+        stroke-dashoffset: 0;
+        opacity: 1;
+
+      }
+
+      88% {
+
+        stroke-dashoffset: 100;
+        opacity: 0;
+
+      }
+
+      100% {
+
+        stroke-dashoffset: 100;
+        opacity: 0;
+
+      }
+
     }
+
+
+    /* =====================================================
+       ACCESSIBILITY
+    ====================================================== */
 
     @media (prefers-reduced-motion: reduce) {
-      .draw-a,.draw-j,.glow-a,.glow-j {
-        animation:none;
-        stroke-dashoffset:0;
-        opacity:1;
+
+      .draw-a,
+      .draw-j,
+      .glow-a,
+      .glow-j {
+
+        animation: none;
+
+        stroke-dasharray: 100;
+        stroke-dashoffset: 0;
+        opacity: 1;
+
       }
+
     }
+
   </style>
+
 </svg>
