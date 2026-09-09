@@ -1,32 +1,64 @@
-# AJ Loading Animation
+# AJ — Portfolio
 
-A custom animated **AJ monogram loader** designed for my personal portfolio website.
+Personal portfolio website of **Anirudh Jaiswal**.
 
-The animation is built as a lightweight, scalable SVG so it can be used as a website loading screen without adding unnecessary dependencies or heavy assets.
+A custom-built, motion-focused portfolio designed around a minimal **Obsidian × Electric Lime** visual identity.
 
-## Preview
+## Current Status
 
-The loader reveals the **A** from the bottom-left, travels to the peak and down to the bottom-right, then continues into the **J** from the bottom upward.
+🚧 **In Development**
 
-Once the monogram is fully revealed, it briefly holds before smoothly disappearing and restarting.
+The project is being built from scratch with a strong focus on:
 
-## Features
+- Minimal, bold visual design
+- Smooth transitions and animations
+- Interactive UI
+- Motion-driven storytelling
+- Responsive design
+- Performance
 
-- Custom AJ monogram
-- Pure SVG animation
-- Sharp white logo
-- Subtle white glow during the animation
-- Transparent background
-- Smooth seamless loop
-- No external libraries or dependencies
-- Fully scalable
-- Lightweight and performance-friendly
-- Reduced-motion support
+## Current Features
 
-## Files
+- Custom AJ loading animation
+- Electric Lime (`#C6FF00`) visual identity
+- AJ-shaped homepage reveal transition
+- Responsive loading experience
+- Reduced-motion accessibility support
+
+## Tech Stack
+
+Currently built with:
+
+- HTML
+- CSS
+- JavaScript
+- SVG
+
+More technologies will be introduced as the portfolio develops.
+
+## Design Direction
+
+The visual language is based around:
+
+| Element        | Color     |
+|----------------|-----------|
+| Background     | `#050505` |
+| Primary Text   | `#F5F5F5` |
+| Secondary Text | `#8A8A8A` |
+| Borders        | `#1A1A1A` |
+| Accent         | `#C6FF00` |
+| Dark Accent    | `#8FB800` |
+
+## Project Structure
 
 ```text
-assets/
-├── AJ-loader.svg    # Animated loading screen
-├── AJ-logo.svg      # Static AJ logo
-└── demo.html        # Simple loader demonstration
+Portfolio/
+│
+├── assets/
+│   ├── AJ-loader.svg
+│   ├── AJ-logo.svg
+│   └── demo.html
+│
+├── index.html
+│
+└── README.md
