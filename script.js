@@ -1087,6 +1087,8 @@ const easedSignatureProgress =
 signaturePath.style.strokeDashoffset =
   signatureLength * (1 - easedSignatureProgress);
 
+
+  
   requestAnimationFrame(updateScrollAnimation);
 
 }
