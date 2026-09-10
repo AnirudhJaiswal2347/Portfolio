@@ -63,7 +63,7 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  z-index: 2;
+  z-index: 20;
 }
 
 .site-name a {
@@ -87,34 +87,140 @@ nav {
 
 .home {
   position: relative;
-  min-height: 100vh;
+  min-height: 200vh;
   width: 100%;
   background: var(--obsidian);
-  overflow: hidden;
+  overflow: visible;
   opacity: 1;
 }
 
+nav {
+  z-index: 100;
+}
 
 /* =====================================================
    HERO
 ===================================================== */
 
 .hero {
-  position: relative;
+  position: fixed;
+  inset: 0;
   width: 100%;
   height: 100svh;
   overflow: hidden;
 }
 
-canvas {
+.portrait {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: scale(1);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.signature-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signature {
+  width: min(75vw, 1200px);
+  height: auto;
+  overflow: visible;
+}
+
+.signature-path {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-dasharray: 10000;
+  stroke-dashoffset: 10000;
+}
+
+.portrait canvas {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 1;
 }
 
+/* =====================================================
+   SCROLL PORTRAIT
+===================================================== */
+
+.portrait {
+  transition: none;
+  will-change: transform;
+}
+
+/* =====================================================
+   INFINITE NAME BACKGROUND
+===================================================== */
+
+.name-layer {
+  position: absolute;
+  left: 0;
+  width: max-content;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.name-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.name-track span {
+  flex-shrink: 0;
+  padding-right: 4vw;
+  font-family: "Righteous";
+  font-size: clamp(7rem, 18vw, 20rem);
+  line-height: 0.8;
+  color: #151515;
+}
+
+.name-anirudh {
+  top: 22%;
+  animation: name-left 18s linear infinite;
+}
+
+.name-jaiswal {
+  bottom: 20%;
+  animation: name-right 18s linear infinite;
+}
+
+@keyframes name-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes name-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
 
 /* =====================================================
    HERO FOOTER
