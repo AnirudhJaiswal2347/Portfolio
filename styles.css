@@ -1,0 +1,354 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Righteous&display=swap");
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+:root {
+  --obsidian: #050505;
+  --white: #f5f5f5;
+  --gray: #8a8a8a;
+  --lime: #c6ff00;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background: var(--obsidian);
+  color: var(--white);
+  font-family: "DM Mono";
+}
+
+body {
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   LINKS / TEXT
+===================================================== */
+
+a,
+p {
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 0.9;
+  display: block;
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+nav {
+  position: fixed;
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 2;
+}
+
+.site-name a {
+  width: 4rem;
+  font-family: "Righteous";
+  font-size: 2rem;
+  color: var(--white);
+}
+
+.menu p {
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.25rem;
+  background-color: var(--obsidian);
+  color: var(--white);
+}
+
+
+/* =====================================================
+   HOME
+===================================================== */
+
+.home {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--obsidian);
+  overflow: hidden;
+  opacity: 1;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+
+/* =====================================================
+   HERO FOOTER
+===================================================== */
+
+.hero-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 2;
+}
+
+.hero-footer h1 {
+  color: var(--white);
+}
+
+.hero-footer p {
+  color: var(--gray);
+}
+
+.hero-footer a {
+  color: var(--lime);
+}
+
+
+/* =====================================================
+   AJ LOADER
+===================================================== */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--obsidian);
+  overflow: hidden;
+}
+
+.loader-logo {
+  position: relative;
+  z-index: 2;
+  width: min(38vw, 300px);
+  height: auto;
+  display: block;
+}
+
+.loader-logo svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* =====================================================
+   AJ CUTOUT
+
+   Homepage is visible THROUGH the AJ shape.
+===================================================== */
+
+.cutout {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background: var(--obsidian);
+
+  -webkit-mask-image:
+    linear-gradient(#fff 0 0),
+    url("./assets/AJ-logo.svg");
+
+  mask-image:
+    linear-gradient(#fff 0 0),
+    url("./assets/AJ-logo.svg");
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  -webkit-mask-position: center;
+  mask-position: center;
+
+  -webkit-mask-size:
+    100% 100%,
+    min(38vw, 300px);
+
+  mask-size:
+    100% 100%,
+    min(38vw, 300px);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+}
+
+.cutout-content {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+  transform: scale(1.035);
+}
+
+
+/* =====================================================
+   TRANSITION
+===================================================== */
+
+.loader.transitioning {
+  background: transparent;
+  pointer-events: none;
+}
+
+.loader.transitioning .loader-logo {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.1s ease;
+}
+
+.loader.transitioning .cutout {
+  opacity: 1;
+  visibility: visible;
+  animation: cutout-expand 1.85s
+    cubic-bezier(.76, 0, .18, 1)
+    forwards;
+}
+
+.loader.transitioning .cutout-content {
+  animation: cutout-content-arrive 1.85s
+    cubic-bezier(.76, 0, .18, 1)
+    forwards;
+}
+
+
+/* =====================================================
+   CUTOUT ANIMATION
+===================================================== */
+
+@keyframes cutout-expand {
+  from {
+    -webkit-mask-size:
+      100% 100%,
+      min(38vw, 300px);
+
+    mask-size:
+      100% 100%,
+      min(38vw, 300px);
+  }
+
+  to {
+    -webkit-mask-size:
+      100% 100%,
+      500vw;
+
+    mask-size:
+      100% 100%,
+      500vw;
+  }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+  .loader-logo {
+    width: 58vw;
+  }
+
+  .cutout {
+    -webkit-mask-size:
+      100% 100%,
+      58vw;
+
+    mask-size:
+      100% 100%,
+      58vw;
+  }
+
+  @keyframes cutout-expand {
+    from {
+      -webkit-mask-size:
+        100% 100%,
+        58vw;
+
+      mask-size:
+        100% 100%,
+        58vw;
+    }
+
+    to {
+      -webkit-mask-size:
+        100% 100%,
+        500vw;
+
+      mask-size:
+        100% 100%,
+        500vw;
+    }
+  }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    display: none;
+  }
+
+  .cutout {
+    display: none;
+  }
+
+  body {
+    overflow: auto;
+  }
+}
