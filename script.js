@@ -102,10 +102,10 @@ function init() {
   // ===================================================
 
   const topTexture =
-    createPlaceholderTexture("#0000ff");
+    createPlaceholderTexture("#c6ff00");
 
   const bottomTexture =
-    createPlaceholderTexture("#ff0000");
+    createPlaceholderTexture("#050505");
 
   const topTextureSize =
     new THREE.Vector2(1, 1);
