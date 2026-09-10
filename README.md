@@ -23,6 +23,9 @@ The portfolio is being built from scratch with a strong focus on:
 - AJ-shaped homepage reveal transition
 - Interactive WebGL hero experience
 - Mouse and touch-based visual distortion
+- Infinite animated background typography
+- Scroll-driven portrait scaling
+- Scroll-driven signature animation
 - Responsive image presentation
 - Obsidian × Electric Lime design system
 - Reduced-motion accessibility support
@@ -56,8 +59,9 @@ The project is intentionally being built with minimal dependencies and a focus o
 
 - [x] WebGL hero section
 - [x] Interactive visual distortion
-- [ ] Scroll-based animations
-- [ ] Signature animation
+- [x] Animated background typography
+- [x] Scroll-driven portrait animation
+- [x] Scroll-driven signature animation
 - [ ] Interactive navigation
 
 ### Content
@@ -96,6 +100,34 @@ The portfolio currently uses:
 
 - **Righteous** — Display / branding
 - **DM Mono** — Interface / body typography
+
+## Motion & Interaction
+
+Motion is a core part of the portfolio experience rather than an additional visual layer.
+
+The homepage currently includes:
+
+- Custom AJ loading animation
+- AJ-shaped reveal transition
+- Interactive WebGL portrait
+- Mouse and touch-based fluid distortion
+- Continuously moving background typography
+- Smooth portrait scaling based on scroll position
+- Scroll-driven signature reveal
+- Layered visual transitions
+
+The goal is to create a portfolio experience that feels more like an interactive visual system than a conventional static website.
+
+## Accessibility
+
+The project includes support for:
+
+- Reduced-motion preferences
+- Responsive layouts
+- Semantic HTML structure
+- Non-essential animations being disabled when reduced motion is preferred
+
+Accessibility will continue to be reviewed as additional sections and interactions are introduced.
 
 ## Project Structure
 
