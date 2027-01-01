@@ -15,7 +15,7 @@
   <defs>
 
     <!-- =====================================================
-         SUBTLE WHITE GLOW
+         SUBTLE LIME GLOW
     ====================================================== -->
 
     <filter
@@ -81,7 +81,7 @@
   <!-- =====================================================
        MAIN SHARP A
        
-       Pure white.
+       Electric lime.
        No ghost/base logo.
        No metallic gradient.
     ====================================================== -->
@@ -154,7 +154,7 @@
        One complete animation cycle = 2.6 seconds.
        It loops forever.
        
-       index.html will decide when the loader should stop.
+       script.js controls when the loader should stop.
     ====================================================== */
 
     .draw-a,

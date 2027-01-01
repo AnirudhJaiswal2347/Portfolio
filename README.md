@@ -19,14 +19,22 @@ The portfolio is being built from scratch with a strong focus on:
 
 ## Current Features
 
-- Custom AJ loading animation
+- Custom AJ loading animation (with timeout & error fallback)
 - AJ-shaped homepage reveal transition
-- Interactive WebGL hero experience
-- Mouse and touch-based visual distortion
+- Interactive WebGL hero experience (with half-float detection & static portrait fallback)
+- Mouse and touch-based visual distortion (idle-paused `rAF` loop)
 - Infinite animated background typography
 - Scroll-driven portrait scaling
-- Scroll-driven signature animation
-- Responsive image presentation
+- Scroll-driven signature animation (`stroke-dashoffset`)
+- Accessible slide-in Menu drawer (keyboard + `Escape` focus return)
+- `Ctrl+K` Mini-JARVIS command palette (navigation + scripted terminal commands)
+- Interactive Selected Work system index (scramble titles, cursor preview, case study drawer)
+- Live `DSA-race` F1 pit-wall telemetry strip (synced from GitHub README with snapshot fallback)
+- `AJ // F1 Reflex` mini-game (5-light start reaction timer + chicane dodge with `localStorage` best scores)
+- Cursor-spotlight About manifesto & structured Stack Matrix
+- Kinetic-grid Contact backdrop, magnetic CTA & one-click copy email
+- Optional synthesized Web Audio UI sound toggle (OFF by default)
+- Optimized WebP portrait assets with JPG fallbacks
 - Obsidian × Electric Lime design system
 - Reduced-motion accessibility support
 - Custom SVG branding
@@ -62,19 +70,21 @@ The project is intentionally being built with minimal dependencies and a focus o
 - [x] Animated background typography
 - [x] Scroll-driven portrait animation
 - [x] Scroll-driven signature animation
-- [ ] Interactive navigation
+- [x] Interactive navigation drawer
 
 ### Content
 
-- [ ] Projects section
-- [ ] About section
-- [ ] Experience / skills section
-- [ ] Contact section
+- [x] Hero role positioning & HUD telemetry
+- [x] Projects section (Interactive System Index + Dossier Drawer)
+- [x] About section (Cursor-Spotlight Manifesto)
+- [x] DSA Race live telemetry strip
+- [x] Stack matrix
+- [x] Contact section (Kinetic Grid + Magnetic CTA + Copy Email)
 
 ### Finalization
 
-- [ ] Mobile optimization
-- [ ] Performance optimization
+- [x] Mobile responsive breakpoints & touch scroll fix
+- [x] Asset optimization (WebP) & idle WebGL pause
 - [ ] Accessibility audit
 - [ ] Cross-browser testing
 - [ ] Final deployment
@@ -99,7 +109,8 @@ The interface intentionally combines a restrained monochrome palette with **Elec
 The portfolio currently uses:
 
 - **Righteous** — Display / branding
-- **DM Mono** — Interface / body typography
+- **Space Grotesk** — Body / interface typography
+- **DM Mono** — Controls, labels & metadata
 
 ## Motion & Interaction
 
@@ -137,12 +148,18 @@ Portfolio/
 ├── assets/
 │   ├── AJ-loader.svg
 │   ├── AJ-logo.svg
+│   ├── Signature.svg        # Source vector for inline scroll reveal path
+│   ├── portrait_top.webp    # Optimized WebP (+ .jpg fallback / OG image)
 │   ├── portrait_top.jpg
+│   ├── portrait_bottom.webp # Optimized WebP (+ .jpg fallback)
 │   └── portrait_bottom.jpg
 │
 ├── index.html
 ├── styles.css
 ├── script.js
+├── ui.js
+├── game.js
+├── projects.js
 ├── shaders.js
 │
 └── README.md

@@ -15,13 +15,53 @@
       content="Anirudh Jaiswal — Portfolio"
     />
 
+    <meta name="theme-color" content="#050505" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Anirudh Jaiswal — Portfolio" />
+    <meta
+      property="og:description"
+      content="Interactive WebGL and motion-focused portfolio of Anirudh Jaiswal."
+    />
+    <meta property="og:image" content="./assets/portrait_top.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Anirudh Jaiswal — Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Interactive WebGL and motion-focused portfolio of Anirudh Jaiswal."
+    />
+    <meta name="twitter:image" content="./assets/portrait_top.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="./assets/AJ-logo.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Righteous&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="./assets/portrait_top.webp"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="./assets/portrait_bottom.webp"
+    />
+
     <link
       rel="stylesheet"
       href="./styles.css"
     />
   </head>
 
-  <body>
+  <body class="loading">
 
     <!-- =====================================================
          HOMEPAGE
@@ -33,133 +73,579 @@
            NAVIGATION
       ==================================================== -->
 
-      <nav>
+      <header class="site-header">
+        <nav aria-label="Primary">
 
-        <div class="site-name">
-          <a href="/">Anirudh Jaiswal</a>
+          <h1 class="site-name">
+            <a href="#home">Anirudh Jaiswal</a>
+          </h1>
+
+          <div class="header-logo">
+            <img
+              src="./assets/AJ-logo.svg"
+              alt="AJ"
+            />
+          </div>
+
+          <div class="header-actions">
+            <button
+              type="button"
+              class="hud-btn hud-btn-cmd"
+              data-cmd-open
+              aria-label="Open command palette (Ctrl+K)"
+            >
+              CMD <kbd>⌘K</kbd>
+            </button>
+
+            <button
+              type="button"
+              class="hud-btn hud-btn-sfx"
+              data-sfx-toggle
+              aria-pressed="false"
+              aria-label="Toggle UI sound effects"
+            >
+              SFX OFF
+            </button>
+
+            <button
+              type="button"
+              class="menu-toggle"
+              aria-expanded="false"
+              aria-controls="menu-drawer"
+            >
+              Menu
+            </button>
+          </div>
+
+        </nav>
+      </header>
+
+      <!-- ===================================================
+           MENU DRAWER
+      ==================================================== -->
+
+      <div
+        class="menu-backdrop"
+        data-menu-close
+        aria-hidden="true"
+      ></div>
+
+      <div
+        id="menu-drawer"
+        class="menu-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        aria-label="Navigation menu"
+      >
+        <div class="menu-drawer-header">
+          <span class="menu-drawer-title">AJ // OS</span>
+          <button
+            type="button"
+            class="menu-close"
+            data-menu-close
+            aria-label="Close menu"
+          >
+            Close
+          </button>
         </div>
 
-        <div class="header-logo">
-          <img
-            src="./assets/AJ-logo.svg"
-            alt="AJ"
-          />
-        </div>
+        <nav class="menu-drawer-nav" aria-label="Drawer navigation">
+          <a href="#home" data-menu-close>Home</a>
+          <a href="#about" data-menu-close>About</a>
+          <a href="#work" data-menu-close>Work</a>
+          <a href="#dsa" data-menu-close>DSA Race</a>
+          <a href="#reflex" data-menu-close>F1 Reflex</a>
+          <a href="#stack" data-menu-close>Stack</a>
+          <a href="#contact" data-menu-close>Contact</a>
+        </nav>
 
-        <div class="menu">
-          <p>Menu</p>
+        <div class="menu-drawer-footer">
+          <a
+            href="https://github.com/AnirudhJaiswal2347"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href="https://www.linkedin.com/in/anirudh-jaiswal-2518at2347"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+          <button
+            type="button"
+            class="drawer-email-btn"
+            data-cmd-open
+            data-menu-close
+          >
+            CMD Palette
+          </button>
+          <button
+            type="button"
+            class="drawer-email-btn"
+            data-copy-email
+          >
+            <span data-copy-label>Copy Email</span>
+          </button>
         </div>
-
-      </nav>
+      </div>
 
 
       <!-- ===================================================
-           HERO
+           HERO STAGE (STICKY 240VH SCROLL RUNWAY)
       ==================================================== -->
 
-      <section class="hero">
+      <section class="hero-stage" aria-label="Introduction">
 
-        <!-- =================================================
-             INFINITE BACKGROUND NAME — ANIRUDH
-        ================================================== -->
+        <div class="hero">
 
-        <div class="name-layer name-anirudh">
-
-          <div class="name-track">
-            <span>ANIRUDH</span>
-            <span>ANIRUDH</span>
-            <span>ANIRUDH</span>
-            <span>ANIRUDH</span>
+          <!-- INFINITE BACKGROUND NAME — ANIRUDH -->
+          <div class="name-layer name-anirudh" aria-hidden="true">
+            <div class="name-track">
+              <span>ANIRUDH</span>
+              <span>ANIRUDH</span>
+              <span>ANIRUDH</span>
+              <span>ANIRUDH</span>
+            </div>
           </div>
 
-        </div>
-
-
-        <!-- =================================================
-             INFINITE BACKGROUND NAME — JAISWAL
-        ================================================== -->
-
-        <div class="name-layer name-jaiswal">
-
-          <div class="name-track">
-            <span>JAISWAL</span>
-            <span>JAISWAL</span>
-            <span>JAISWAL</span>
-            <span>JAISWAL</span>
+          <!-- INFINITE BACKGROUND NAME — JAISWAL -->
+          <div class="name-layer name-jaiswal" aria-hidden="true">
+            <div class="name-track">
+              <span>JAISWAL</span>
+              <span>JAISWAL</span>
+              <span>JAISWAL</span>
+              <span>JAISWAL</span>
+            </div>
           </div>
 
+          <!-- PORTRAIT / WEBGL -->
+          <div class="portrait">
+            <picture class="portrait-picture">
+              <source srcset="./assets/portrait_top.webp" type="image/webp" />
+              <img
+                class="portrait-fallback"
+                src="./assets/portrait_top.jpg"
+                alt="Portrait of Anirudh Jaiswal"
+              />
+            </picture>
+            <canvas aria-hidden="true"></canvas>
+          </div>
+
+          <!-- SIGNATURE -->
+          <div class="signature-layer">
+            <svg
+              class="signature"
+              viewBox="0 0 1919 631"
+              preserveAspectRatio="xMidYMid meet"
+              aria-hidden="true"
+            >
+              <path
+                class="signature-path"
+              ></path>
+            </svg>
+          </div>
+
+          <!-- HERO HUD TELEMETRY -->
+          <div class="hero-hud" aria-hidden="true">
+            <span class="hero-hud-item tabular-nums" id="hud-scroll">SCR 000%</span>
+            <span class="hero-hud-item hero-hud-coords tabular-nums" id="hud-coords">X 000 · Y 000</span>
+          </div>
+
+          <!-- HERO FOOTER -->
+          <footer class="hero-footer">
+
+            <div class="hero-positioning">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>AI · DATA · CREATIVE WEB</span>
+              <span class="hero-location">PIMPRI CHINCHWAD · IN</span>
+            </div>
+
+            <div class="hero-footer-links">
+
+              <a
+                href="https://github.com/AnirudhJaiswal2347"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="roll-link"
+              >
+                GITHUB
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/anirudh-jaiswal-2518at2347"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="roll-link"
+              >
+                LINKEDIN
+              </a>
+
+              <button
+                type="button"
+                class="hero-email-btn roll-link"
+                data-copy-email
+              >
+                <span data-copy-label>EMAIL</span>
+              </button>
+
+            </div>
+
+          </footer>
+
         </div>
-
-
-        <!-- =================================================
-             PORTRAIT / WEBGL
-        ================================================== -->
-
-        <div class="portrait">
-          <canvas></canvas>
-        </div>
-
-
-        <!-- =================================================
-             SIGNATURE
-        ================================================== -->
-
-        <div class="signature-layer">
-
-          <svg
-            class="signature"
-            viewBox="0 0 1919 631"
-            preserveAspectRatio="xMidYMid meet"
-            aria-hidden="true"
-          >
-
-            <path
-              class="signature-path"
-            ></path>
-
-          </svg>
-
-        </div>
-
-
-        <!-- =================================================
-             HERO CONTACT LINKS
-        ================================================== -->
-
 
       </section>
 
-      <div class="hero-footer">
 
-          <div class="hero-footer-links">
+      <!-- ===================================================
+           CONTENT BANDS (MATTE-BLACK AJ // OS)
+      ==================================================== -->
 
-            <a
-              href="https://github.com/AnirudhJaiswal2347"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GITHUB
-            </a>
+      <div class="content-flow">
 
-            <a
-              href="https://www.linkedin.com/in/anirudh-jaiswal-2518at2347"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LINKEDIN
-            </a>
+        <!-- ABOUT / CURSOR-SPOTLIGHT MANIFESTO -->
+        <section id="about" class="section section-about" aria-labelledby="about-heading">
+          <div class="container">
+            <h2 id="about-heading" class="section-heading">About</h2>
 
-            <a
-              href="mailto:anirudh.jaiswal2518@gmail.com"
-            >
-              EMAIL
-            </a>
+            <div class="manifesto-stage" tabindex="0">
+              <p class="manifesto-text manifesto-base" aria-hidden="true">
+                I build things at the intersection of <span>AI</span>, <span>data</span>, and the <span>web</span> — exploring machine learning, data analytics, and creative web engineering, learning mostly by shipping real systems.
+              </p>
+              <p class="manifesto-text manifesto-lit">
+                I build things at the intersection of <span>AI</span>, <span>data</span>, and the <span>web</span> — exploring machine learning, data analytics, and creative web engineering, learning mostly by shipping real systems.
+              </p>
+            </div>
 
+            <p class="section-note reveal-item">
+              Based in Pimpri Chinchwad, Maharashtra. Same matte-black &amp; electric-lime design language powers my personal AI assistant, JARVIS v0.2.
+            </p>
           </div>
+        </section>
 
-        </div>
+
+        <!-- SELECTED WORK — INTERACTIVE SYSTEM INDEX -->
+        <section id="work" class="section section-work" aria-labelledby="work-heading">
+          <div class="container">
+            <div class="section-header-row">
+              <h2 id="work-heading" class="section-heading">Selected Work</h2>
+              <span class="section-meta tabular-nums">06 SYSTEMS</span>
+            </div>
+
+            <ul id="projects-list" class="projects-list"></ul>
+          </div>
+        </section>
+
+
+        <!-- DSA RACE — LIVE F1 PIT-WALL TELEMETRY -->
+        <section id="dsa" class="section section-dsa" aria-labelledby="dsa-heading">
+          <div class="container">
+            <div class="section-header-row">
+              <h2 id="dsa-heading" class="section-heading">DSA Race</h2>
+              <span id="dsa-source-badge" class="telemetry-badge">SNAPSHOT · GITHUB</span>
+            </div>
+
+            <div class="telemetry-panel reveal-item">
+              <div class="telemetry-grid">
+                <div class="telemetry-cell">
+                  <span class="telemetry-label">Problems Solved</span>
+                  <span id="dsa-solved" class="telemetry-value tabular-nums">17</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="telemetry-label">Current Streak</span>
+                  <span id="dsa-streak" class="telemetry-value tabular-nums">17D</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="telemetry-label">Race Day</span>
+                  <span id="dsa-day" class="telemetry-value tabular-nums">17</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="telemetry-label">Current Track</span>
+                  <span id="dsa-track" class="telemetry-value">Arrays</span>
+                </div>
+              </div>
+
+              <div class="telemetry-bar-row">
+                <div class="telemetry-track" role="presentation">
+                  <div id="dsa-progress-fill" class="telemetry-fill"></div>
+                </div>
+                <span id="dsa-progress-pct" class="telemetry-pct tabular-nums">9% OF 200+</span>
+              </div>
+
+              <div class="telemetry-footer">
+                <span class="telemetry-meta">One problem. One lap. Every day — Java &amp; LeetCode.</span>
+                <a
+                  href="https://github.com/AnirudhJaiswal2347/DSA-race"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link roll-link"
+                >
+                  VIEW RACE LOG ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- F1 REFLEX MINI-GAME (DSA RACE EDITION) -->
+        <section id="reflex" class="section section-reflex" aria-labelledby="reflex-heading">
+          <div class="container">
+            <div class="section-header-row">
+              <h2 id="reflex-heading" class="section-heading">AJ // F1 Reflex</h2>
+              <span class="telemetry-badge">LIGHTS OUT · ARCADE</span>
+            </div>
+
+            <div class="f1-shell reveal-item">
+              <div class="f1-telemetry">
+                <div class="f1-stat">
+                  <span class="f1-stat-label">Reaction</span>
+                  <span id="f1-stat-reaction" class="f1-stat-value tabular-nums">—</span>
+                </div>
+                <div class="f1-stat">
+                  <span class="f1-stat-label">Lap</span>
+                  <span id="f1-stat-lap" class="f1-stat-value tabular-nums">L01</span>
+                </div>
+                <div class="f1-stat">
+                  <span class="f1-stat-label">Score</span>
+                  <span id="f1-stat-score" class="f1-stat-value tabular-nums">0</span>
+                </div>
+                <div class="f1-stat">
+                  <span class="f1-stat-label">AC Boosts</span>
+                  <span id="f1-stat-ac" class="f1-stat-value tabular-nums">0</span>
+                </div>
+                <div class="f1-stat">
+                  <span class="f1-stat-label">Best</span>
+                  <span id="f1-stat-best" class="f1-stat-value f1-stat-lime tabular-nums">0</span>
+                </div>
+                <div class="f1-stat">
+                  <span class="f1-stat-label">Best Launch</span>
+                  <span id="f1-stat-best-reaction" class="f1-stat-value f1-stat-lime tabular-nums">—</span>
+                </div>
+              </div>
+
+              <div
+                id="f1-stage"
+                class="f1-stage"
+                tabindex="0"
+                role="application"
+                aria-label="AJ F1 Reflex game arena. Press Space or tap to launch on lights out, then steer with Left and Right arrow keys or tap lanes to dodge TLE barriers."
+              >
+                <canvas id="f1-canvas" aria-hidden="true"></canvas>
+
+                <div id="f1-overlay" class="f1-overlay is-visible">
+                  <div id="f1-lights" class="f1-lights" hidden aria-hidden="true">
+                    <span class="f1-light-pod"></span>
+                    <span class="f1-light-pod"></span>
+                    <span class="f1-light-pod"></span>
+                    <span class="f1-light-pod"></span>
+                    <span class="f1-light-pod"></span>
+                  </div>
+                  <h3 id="f1-overlay-title" class="f1-overlay-title">LIGHTS OUT</h3>
+                  <p id="f1-overlay-msg" class="f1-overlay-msg">
+                    Test your F1 launch reaction, then dodge TLE &amp; BUG chicanes while grabbing AC boosts.
+                  </p>
+                  <button
+                    type="button"
+                    id="f1-start-btn"
+                    class="btn-lime"
+                  >
+                    START RACE
+                  </button>
+                </div>
+              </div>
+
+              <div class="f1-controls-bar">
+                <span>SPACE / TAP — LAUNCH</span>
+                <span>← / → · A / D · TAP LANE — STEER</span>
+                <span>SAVED LOCALLY</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- STACK MATRIX -->
+        <section id="stack" class="section section-stack" aria-labelledby="stack-heading">
+          <div class="container">
+            <div class="section-header-row">
+              <h2 id="stack-heading" class="section-heading">Stack</h2>
+              <span class="section-meta">NO FAKE PERCENTAGES</span>
+            </div>
+
+            <div id="stack-grid" class="stack-grid"></div>
+          </div>
+        </section>
+
+
+        <!-- CONTACT — KINETIC GRID + MAGNETIC CTA -->
+        <section id="contact" class="section section-contact" aria-labelledby="contact-heading">
+          <canvas id="kinetic-grid-canvas" aria-hidden="true"></canvas>
+
+          <div class="container contact-inner">
+            <h2 id="contact-heading" class="contact-heading reveal-item">
+              Let’s build something sharp.
+            </h2>
+
+            <p class="contact-sub reveal-item">
+              Open to interesting collaborations, AI/data builds, and creative web work.
+            </p>
+
+            <div class="contact-actions reveal-item">
+              <button
+                type="button"
+                class="btn-lime btn-magnetic"
+                data-copy-email
+                data-magnetic
+              >
+                <span data-copy-label>COPY EMAIL</span>
+              </button>
+
+              <a
+                href="mailto:anirudh.jaiswal2518@gmail.com"
+                class="btn-outline"
+              >
+                Open Mail App ↗
+              </a>
+
+              <button
+                type="button"
+                class="btn-outline"
+                data-cmd-open
+              >
+                Mini-JARVIS (Ctrl+K)
+              </button>
+            </div>
+
+            <footer class="site-footer">
+              <span>© 2027 ANIRUDH JAISWAL</span>
+              <span>PIMPRI CHINCHWAD, IN</span>
+              <div class="site-footer-links">
+                <a
+                  href="https://github.com/AnirudhJaiswal2347"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="roll-link"
+                >
+                  GITHUB
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/anirudh-jaiswal-2518at2347"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="roll-link"
+                >
+                  LINKEDIN
+                </a>
+              </div>
+            </footer>
+          </div>
+        </section>
+
+      </div>
 
     </main>
+
+
+    <!-- =====================================================
+         FLOATING PROJECT PREVIEW (FINE POINTERS)
+    ====================================================== -->
+
+    <div
+      id="project-preview"
+      class="project-preview"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- =====================================================
+         CASE STUDY SLIDE-OVER DRAWER
+    ====================================================== -->
+
+    <div
+      class="project-backdrop"
+      data-project-close
+      aria-hidden="true"
+    ></div>
+
+    <div
+      id="project-drawer"
+      class="project-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-label="Project dossier"
+    >
+      <div class="project-drawer-topbar">
+        <span class="menu-drawer-title">PROJECT DOSSIER</span>
+        <button
+          type="button"
+          class="menu-close drawer-close"
+          data-project-close
+          aria-label="Close project dossier"
+        >
+          Close
+        </button>
+      </div>
+
+      <div id="project-drawer-content" class="project-drawer-content"></div>
+    </div>
+
+
+    <!-- =====================================================
+         CTRL+K MINI-JARVIS COMMAND PALETTE
+    ====================================================== -->
+
+    <div
+      class="cmd-backdrop"
+      data-cmd-close
+      aria-hidden="true"
+    ></div>
+
+    <div
+      id="cmd-palette"
+      class="cmd-palette"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-label="AJ // OS Command Palette"
+    >
+      <div class="cmd-input-row">
+        <span class="cmd-prompt" aria-hidden="true">AJ&gt;</span>
+        <input
+          id="cmd-input"
+          type="text"
+          class="cmd-input"
+          placeholder="Search actions or type > help, > who, > stack..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Command input"
+        />
+        <button
+          type="button"
+          class="cmd-esc"
+          data-cmd-close
+          aria-label="Close command palette"
+        >
+          ESC
+        </button>
+      </div>
+
+      <div id="cmd-output" class="cmd-output" hidden role="status"></div>
+
+      <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Commands"></ul>
+    </div>
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 
     <!-- =====================================================
